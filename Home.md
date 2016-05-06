@@ -21,4 +21,4 @@ services:
 
 * Lastly, run `whaler start --init` and Whaler will init and start your entire app.
 
-For more information about the Whaler file, see the [Whaler file reference](Whaler file reference)
+For more information about the Whaler file, see the [[Whaler file reference]]
