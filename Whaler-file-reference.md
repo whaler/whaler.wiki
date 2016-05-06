@@ -1,0 +1,201 @@
+# Environments
+
+Define config environments
+
+```yml
+x:
+    foo: bar
+    ~dev:
+        foo: baz
+y:
+    foo: bar
+~prod:
+    y:
+        foo: baz
+    z:
+        foo: qux
+```
+
+For app in `dev` mode, config will look like:
+
+```yml
+x:
+    foo: baz
+y:
+    foo: bar
+```
+
+For app in `prod` mode, config will look like:
+
+```yml
+x:
+    foo: bar
+y:
+    foo: baz
+z:
+    foo: qux
+```
+
+# Services
+
+Define a set of `services` using `whaler.yml`
+
+```yml
+services:
+    service-name:
+        # service configurations
+    ...
+```
+
+## Service configurations
+
+### image
+
+Specify the `image` to start the container from. If the `image` does not exist, Whaler attempts to pull it. If you specify `image` together with `build` or `dockerfile`, then Whaler tags the built image with the tag specified in `image`.
+
+```yml
+image: redis
+image: ubuntu:16.04
+image: cravler/rsync
+```
+
+### dockerfile
+
+Specify the `dockerfile` for built image. `build` can be specified as a string containing a path to the build context.
+
+```yml
+build: ./dir # optional
+dockerfile: |
+    FROM ubuntu:16:04
+```
+
+### build
+
+`build` can be specified as a string containing a path to the build context.
+
+```yml
+image: some_name # optional
+build: ./dir
+```
+
+or an array containing build context.
+
+```yml
+build:
+    - ./dir
+    - Dockerfile: |
+        FROM ubuntu:16:04
+```
+
+or an object with `context` and optionally `dockerfile`.
+
+```yml
+build:
+    context: ./dir
+    dockerfile: Dockerfile-alternate # optional
+
+build:
+    context:
+        - ./dir
+        - ./file.txt # overwrite already defined file.txt
+        - ./run.sh:
+            mode: 775
+            content: |
+                #!/bin/sh
+                cd ..
+                pwd
+```
+
+### env
+
+Add environment variables. You can use either an array or a dictionary.
+
+```yml
+env:
+    - RACK_ENV=development
+    - SHOW=true
+    - SESSION_SECRET
+
+env:
+    RACK_ENV: development
+    SHOW: 'true'
+    SESSION_SECRET:
+```
+
+### volumes
+
+You can use either an array or a dictionary.
+
+```yml
+volumes:
+    - /var/lib/mysql # Just specify a path and let the Engine create a volume
+    - /opt/data:/var/lib/mysql # Specify an absolute path mapping
+    - ./cache:/tmp/cache # Path on the host, relative to the Whaler file
+
+volumes:
+    /var/lib/mysql:
+    /opt/data: /var/lib/mysql
+    ./cache: /tmp/cache
+```
+
+### ports
+
+Expose ports. Specify both ports `HOST:CONTAINER`.
+
+```yml
+ports:
+    - 3000:3000
+    - 5000:5000/tcp
+    - 7000:7000/udp
+    - 0.0.0.0:8000:8000
+```
+
+### entrypoint
+
+Override the default `ENTRYPOINT`.
+
+```yml
+entrypoint: /usr/src/entrypoint.sh
+```
+
+### workdir
+
+Override the default `WORKDIR`.
+
+```yml
+workdir: /usr/src/app
+```
+
+### cmd
+
+Override the default `CMD`.
+
+```yml
+cmd: ./cmd.sh
+
+cmd: |
+    #!/bin/sh
+    cd ..
+    pwd
+```
+
+### wait
+
+Specify timeout while print service logs.
+
+```yml
+wait: 10s
+
+wait: 10m
+cmd: |
+    #!/bin/sh
+    @whaler wait 3s # wait 3 sec instead of 10 min and go to next service
+```
+
+### extend
+
+Extend another service, in the current file, optionally overriding configuration.
+
+```yml
+extend: service-name
+```
