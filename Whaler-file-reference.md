@@ -106,6 +106,28 @@ build:
                 pwd
 ```
 
+###labels
+
+Add metadata to containers using [Docker labels](https://docs.docker.com/engine/userguide/labels-custom-metadata/).
+
+```yml
+labels:
+    com.example.name: Name
+    com.example.version: 1.0.0
+    com.example.description: Description
+    com.example.empty-value: ""
+    com.example.config:
+        foo: bar
+        baz:
+            - x: 1
+              y: 2
+            - x: 3
+              y: 4
+        qux:
+            - ONE
+            - TWO
+```
+
 ### env
 
 Add environment variables. You can use either an array or a dictionary.
@@ -120,6 +142,18 @@ env:
     RACK_ENV: development
     SHOW: 'true'
     SESSION_SECRET:
+```
+
+###volumes_from
+
+Mount all of the volumes from another service or container, optionally specifying read-only access `ro` or read-write `rw`. If no access level is specified, then read-write will be used.
+
+```yml
+volumes_from:
+    - service_name
+    - service_name:ro
+    - container:container_name
+    - container:container_name:rw
 ```
 
 ### volumes
