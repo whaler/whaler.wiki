@@ -233,3 +233,13 @@ Extend another service, in the current file, optionally overriding configuration
 ```yml
 extend: service-name
 ```
+
+## Experimental
+
+### scale
+
+Scale service configuraion.
+
+```yml
+scale: 5
+```
