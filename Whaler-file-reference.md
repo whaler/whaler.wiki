@@ -106,7 +106,7 @@ build:
                 pwd
 ```
 
-###labels
+### labels
 
 Add metadata to containers using [Docker labels](https://docs.docker.com/engine/userguide/labels-custom-metadata/).
 
@@ -144,7 +144,7 @@ env:
     SESSION_SECRET:
 ```
 
-###volumes_from
+### volumes_from
 
 Mount all of the volumes from another service or container, optionally specifying read-only access `ro` or read-write `rw`. If no access level is specified, then read-write will be used.
 
