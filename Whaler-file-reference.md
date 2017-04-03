@@ -144,6 +144,16 @@ env:
     SESSION_SECRET:
 ```
 
+### extra_hosts
+
+Add hostname mappings. Use the same values as the docker client --add-host parameter.
+
+```yml
+extra_hosts:
+    - "google:8.8.8.8"
+    - "mysql:container:mysql" # use container ip
+```
+
 ### volumes_from
 
 Mount all of the volumes from another service or container, optionally specifying read-only access `ro` or read-write `rw`. If no access level is specified, then read-write will be used.
