@@ -1,5 +1,3 @@
-# Overlay networking 
-
 ## Install Consul
 
 For more info [see](https://www.consul.io/intro/getting-started/install.html)
