@@ -5,7 +5,7 @@ Define config environments
 ```yml
 x:
     foo: bar
-    ~dev:
+    ~dev,test:
         foo: baz
 y:
     foo: bar
@@ -14,6 +14,9 @@ y:
         foo: baz
     z:
         foo: qux
+~test:
+    w:
+        baz: foo
 ```
 
 For app in `dev` mode, config will look like:
@@ -34,6 +37,30 @@ y:
     foo: baz
 z:
     foo: qux
+```
+
+For app in `test` mode, config will look like:
+
+```yml
+x:
+    foo: baz
+y:
+    foo: bar
+w:
+    baz: foo
+```
+
+For app in `prod,test` mode, config will look like:
+
+```yml
+x:
+    foo: baz
+y:
+    foo: baz
+z:
+    foo: qux
+w:
+    baz: foo
 ```
 
 # Services
