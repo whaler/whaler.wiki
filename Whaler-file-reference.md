@@ -282,3 +282,87 @@ Scale service configuraion.
 ```yml
 scale: 5
 ```
+
+# Volumes
+
+Define a set of `volumes` using `whaler.yml`
+
+```yml
+volumes:
+    volume-name:
+        # volume configurations
+    ...
+```
+
+## Volume configurations
+
+An entry under the top-level `volumes` key can be empty, in which case it uses the default driver configured by the Engine (in most cases, this is the `local` driver). Optionally, you can configure it with the following keys:
+
+### external
+
+If set to `true`, specifies that this volume has been created outside of Whaler. Whaler does not attempt to create it, and raises an error if it doesn’t exist.
+
+`external` cannot be used in conjunction with other volume configuration keys (`driver`, `driver_opts`, `labels`).
+
+In the example below, instead of attempting to create a volume called `whaler_vlm.<app_name>.data`, Whaler looks for an existing volume simply called `data` and mount it into the db service’s containers.
+
+```yml
+services:
+    db:
+        image: postgres
+        volumes:
+            data: /var/lib/postgresql/data
+
+volumes:
+    data:
+        external: true
+```
+
+You can also specify the name of the volume separately from the name used to refer to it within the Whaler file:
+
+```yml
+external:
+    name: actual-name-of-volume
+```
+
+### driver
+
+Specify which volume driver should be used for this volume. Defaults to whatever driver the Docker Engine has been configured to use, which in most cases is `local`. If the driver is not available, the Engine returns an error when Whaler tries to create the volume.
+
+```yml
+driver: local
+```
+
+### driver_opts
+
+Specify a list of options as key-value pairs to pass to the driver for this volume. Those options are driver-dependent - consult the driver’s documentation for more information. Optional.
+
+```yml
+# binding volume
+driver_opts:
+    o: bind
+    type: none
+    device: ${APP_PATH}
+```
+
+### labels
+
+Add metadata to containers using [Docker labels](https://docs.docker.com/config/labels-custom-metadata/).
+
+```yml
+labels:
+    com.example.name: Name
+    com.example.version: 1.0.0
+    com.example.description: Description
+    com.example.empty-value: ""
+    com.example.config:
+        foo: bar
+        baz:
+            - x: 1
+              y: 2
+            - x: 3
+              y: 4
+        qux:
+            - ONE
+            - TWO
+```
