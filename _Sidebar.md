@@ -4,3 +4,4 @@
 * [[Whaler file reference]]
 * [[Remote access configuration]]
 * [[Overlay networking]]
+* [[Configure the default logging driver]]
