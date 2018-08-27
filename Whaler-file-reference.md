@@ -120,7 +120,7 @@ or an object with `context` and optionally `dockerfile`.
 build:
     context: ./dir
     dockerfile: Dockerfile-alternate # optional
-    pull: false # optional (Attempt to pull the image even if an older image exists locally. Default: true)
+    pull: false # optional, default: true (Attempt to pull the image even if an older image exists locally.)
 
 build:
     context:
