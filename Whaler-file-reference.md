@@ -318,6 +318,24 @@ extend:
 extend: servive-name!env,volumes
 ```
 
+### extends
+
+Enables sharing of common configurations among different files. Extending services is useful if you have several services that reuse a common set of configuration options. Using extends you can define a common set of service options in one place and refer to it from anywhere.
+
+```yml
+extends:
+    file: common-services.yml
+    service: servive-name
+```
+
+This instructs Whaler to re-use the configuration for the `servive-name` service defined in the `common-services.yml` file. Suppose that` common-services.yml` looks like this:
+
+```yml
+services:
+    servive-name:
+        ...
+```
+
 ### scale `experimental`
 
 Scale service configuraion.
