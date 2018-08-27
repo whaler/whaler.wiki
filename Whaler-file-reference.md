@@ -186,12 +186,12 @@ Add environment variables. You can use either an array or a dictionary.
 
 ```yml
 env:
-    - RACK_ENV=development
+    - ENV=development
     - SHOW=true
     - SESSION_SECRET
 
 env:
-    RACK_ENV: development
+    ENV: development
     SHOW: 'true'
     SESSION_SECRET:
 ```
