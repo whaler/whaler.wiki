@@ -107,6 +107,30 @@ build:
                 pwd
 ```
 
+### restart
+
+The behavior to apply when the container exits. The default is not to restart.
+
+```yml
+restart: always # Always restart
+restart: unless-stopped # Restart always except when the user has manually stopped the container
+restart:
+    name: on-failure # Restart only when the container exit code is non-zero
+    max_retry: 0 # If `on-failure` is used, the number of times to retry before giving up
+```
+
+### logging
+
+Logging configuration for the service. See documentation [here](https://docs.docker.com/engine/admin/logging/overview/).
+
+```yml
+logging:
+    driver: json-file
+    options:
+        max-size: '1m'
+        max-file: '3'
+```
+
 ### labels
 
 Add metadata to containers using [Docker labels](https://docs.docker.com/engine/userguide/labels-custom-metadata/).
@@ -243,39 +267,31 @@ cmd: |
 
 ### extend
 
-Extend another service, in the current file, optionally overriding configuration.
+Extend another service, in the current file, optionally overriding configuration. Ignoring keys: `ports`, `scale`
 
 ```yml
 extend: service-name
+
+# extend only selected
+extend:
+    service: servive-name
+    include:
+        - env
+        - volumes
+# short alternative
+extend: servive-name&env,volumes
+
+# extend all except selected
+extend:
+    service: servive-name
+    exclude:
+        - env
+        - volumes
+# short alternative
+extend: servive-name!env,volumes
 ```
 
-### restart
-
-The behavior to apply when the container exits. The default is not to restart.
-
-```yml
-restart: always # Always restart
-restart: unless-stopped # Restart always except when the user has manually stopped the container
-restart:
-    name: on-failure # Restart only when the container exit code is non-zero
-    max_retry: 0 # If `on-failure` is used, the number of times to retry before giving up
-```
-
-### logging
-
-Logging configuration for the service. See documentation [here](https://docs.docker.com/engine/admin/logging/overview/).
-
-```yml
-logging:
-    driver: json-file
-    options:
-        max-size: '1m'
-        max-file: '3'
-```
-
-## Experimental
-
-### scale
+### scale `experimental`
 
 Scale service configuraion.
 
