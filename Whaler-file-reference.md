@@ -396,7 +396,7 @@ driver: local
 
 ### driver_opts
 
-Specify a list of options as key-value pairs to pass to the driver for this volume. Those options are driver-dependent - consult the driver’s documentation for more information. Optional.
+Specify a list of options as key-value pairs to pass to the driver for this volume. Those options are driver-dependent - consult the driver’s documentation for more information.
 
 ```yml
 # binding volume
