@@ -93,7 +93,7 @@ Specify the `dockerfile` for built image. `build` can be specified as a string c
 ```yml
 build: ./dir # optional
 dockerfile: |
-    FROM ubuntu:16:04
+    FROM ubuntu:16.04
 ```
 
 ### build
@@ -111,7 +111,7 @@ or an array containing build context.
 build:
     - ./dir
     - Dockerfile: |
-        FROM ubuntu:16:04
+        FROM ubuntu:16.04
 ```
 
 or an object with `context` and optionally `dockerfile`.
