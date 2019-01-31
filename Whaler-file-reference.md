@@ -114,13 +114,15 @@ build:
         FROM ubuntu:16.04
 ```
 
-or an object with `context` and optionally `dockerfile`.
+or an object with:
+
+#### context
+
+You can use either a string or an array.
 
 ```yml
 build:
     context: ./dir
-    dockerfile: Dockerfile-alternate # optional
-    pull: false # optional, default: true (Attempt to pull the image even if an older image exists locally.)
 
 build:
     context:
@@ -132,6 +134,49 @@ build:
                 #!/bin/sh
                 cd ..
                 pwd
+```
+
+#### dockerfile
+
+Alternate Dockerfile. Whaler uses an alternate file to build with. A build path must also be specified.
+
+```yml
+build:
+    context: ./dir
+    dockerfile: Dockerfile-alternate
+```
+
+#### args
+
+Add build arguments, which are environment variables accessible only during the build process. See documentation [here](https://docs.docker.com/engine/reference/builder/#arg).
+
+```yml
+build:
+    args:
+        ENV: development
+        SESSION_SECRET: XXX
+
+build:
+    args:
+        - ENV=development
+        - SESSION_SECRET=XXX
+```
+#### target
+
+Build the specified stage as defined inside the `Dockerfile`. See the [multi-stage build docs](https://docs.docker.com/develop/develop-images/multistage-build/) for details.
+
+```yml
+build:
+    target: production
+```
+
+#### pull
+
+Attempt to pull the image even if an older image exists locally.
+
+```yml
+build:
+    pull: false # default: true
 ```
 
 ### restart
