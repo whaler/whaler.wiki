@@ -347,7 +347,8 @@ extend: service-name
 # extend only selected
 extend:
     service: servive-name
-    include:
+    type: include
+    keys:
         - env
         - volumes
 # short alternative
@@ -356,7 +357,8 @@ extend: servive-name&env,volumes
 # extend all except selected
 extend:
     service: servive-name
-    exclude:
+    type: exclude
+    keys:
         - env
         - volumes
 # short alternative
