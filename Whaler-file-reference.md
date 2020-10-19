@@ -363,6 +363,14 @@ extend:
         - volumes
 # short alternative
 extend: servive-name!env,volumes
+
+# experimental
+extend:
+    service: service-name
+    fn: !!js/function >
+        function (_) {
+            return Object.assign({}, _.service, _.local);
+        }
 ```
 
 ### extends
