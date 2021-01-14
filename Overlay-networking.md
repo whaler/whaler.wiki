@@ -1,28 +1,24 @@
 ## Install Consul
 
-For more info [see](https://www.consul.io/intro/getting-started/install.html)
+For more info [see](https://learn.hashicorp.com/tutorials/consul/get-started)
 
-### Method 1: Docker machine
+### Method 1: [Docker machine](https://docs.docker.com/machine)
 
 ```sh
 docker-machine create -d virtualbox whaler-network
 eval "$(docker-machine env whaler-network)"
-docker run -d --restart always -p 8500:8500 -h consul --name consul \
--e 'CONSUL_LOCAL_CONFIG={"disable_update_check": true}' \
-consul:0.9.2 agent -server -bootstrap-expect=1 -client=0.0.0.0
+docker run -d --restart always \
+    -e 'CONSUL_LOCAL_CONFIG={"disable_update_check": true}' \
+    -p 8500:8500 \
+    -h consul \
+    --name consul \
+    consul agent -server -bootstrap-expect=1 -client=0.0.0.0
 docker-machine ip whaler-network
 ```
 
-### Method 2: Package (Linux)
+### Method 2: [Install locally](https://learn.hashicorp.com/tutorials/consul/get-started-install)
 
-```sh
-curl -OL https://releases.hashicorp.com/consul/0.9.2/consul_0.9.2_linux_amd64.zip
-unzip consul_0.9.2_linux_amd64.zip
-rm consul_0.9.2_linux_amd64.zip
-sudo mv consul /usr/local/bin/consul
-```
-
-#### Auto start
+#### Configure systemd (Auto start)
 
 /etc/systemd/system/consul.service
 
@@ -34,7 +30,7 @@ After=network.target
 [Service]
 User=consul
 Group=consul
-ExecStart=/usr/local/bin/consul agent -data-dir=/consul/data -server -bootstrap-expect=1 -advertise=127.0.0.1 -client=127.0.0.1
+ExecStart=/usr/bin/consul agent -data-dir=/consul/data -server -bootstrap-expect=1 -advertise=127.0.0.1 -client=127.0.0.1
 ExecReload=/bin/kill -9 $MAINPID
 KillSignal=SIGINT
 Restart=on-failure
@@ -55,8 +51,12 @@ sudo service consul start
 
 ```sh
 mkdir -p ~/consul/data
-consul agent -data-dir=$(realpath ~/consul/data) \
--server -bootstrap-expect=1 -advertise=127.0.0.1 -client=127.0.0.1
+consul agent \
+    -data-dir=$(realpath ~/consul/data) \
+    -server \
+    -bootstrap-expect=1 \
+    -advertise=127.0.0.1 \
+    -client=127.0.0.1
 ```
 
 ## Edit config files
