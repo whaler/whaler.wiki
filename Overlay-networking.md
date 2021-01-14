@@ -59,29 +59,27 @@ consul agent \
     -client=127.0.0.1
 ```
 
-## Edit config files
+## Configure the Docker daemon
 
-/etc/default/docker
+For more info [see](https://docs.docker.com/config/daemon/#configure-the-docker-daemon)
 
-```sh
-DOCKER_OPTS="--cluster-store consul://<IP>:8500"
+/etc/docker/daemon.json
+
+```json
+{
+    "cluster-store": "consul://<IP>:8500"
+}
 ```
 
-/lib/systemd/system/docker.service
-
-```ini
-EnvironmentFile=-/etc/default/docker
-ExecStart=/usr/bin/dockerd $DOCKER_OPTS -H fd://
-```
-
-## Create whaler config file
+## Create Whaler config file
 
 /etc/whaler/config.json
 
 ```json
 {
     "network": {
-        "driver": "overlay"
+        "driver": "overlay",
+        "options": {}
     }
 }
 ```
