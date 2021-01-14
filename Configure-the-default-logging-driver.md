@@ -1,4 +1,4 @@
-## Create whaler config file
+## Create Whaler config file
 
 /etc/whaler/config.json
 
