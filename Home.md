@@ -14,7 +14,7 @@ services:
                     res.end('Hello, world!');
                 });
                 server.listen(5000, '0.0.0.0', () => {
-                    console.log(`Server started`);
+                    console.log('Server started');
                 });
             - Dockerfile: |
                 FROM node:14.15
